@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakaar Solar — Asphalt &amp; Road Paving</title>
+
+<!-- FAVICON — SS monogram -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8b75c'/%3E%3Ctext x='32' y='44' font-family='Georgia,Times,serif' font-size='30' font-weight='700' letter-spacing='-2' text-anchor='middle' fill='%230e0d0b'%3ESS%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================= RESET & TOKENS ================= */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#0e0d0b;
+  --bg-2:#16130f;
+  --surface:#1a1713;
+  --surface-2:#221e18;
+  --surface-3:#2b2620;
+  --line:rgba(245,225,190,0.09);
+  --line-2:rgba(245,225,190,0.15);
+  --text:#f5f1e8;
+  --text-2:#d4cdbf;
+  --muted:#8c8579;
+  --accent:#e8b75c;
+  --accent-2:#d4854a;
+  --accent-soft:rgba(232,183,92,0.12);
+  --r-lg:24px;
+  --r-md:16px;
+  --r-sm:10px;
+  --display:'Fraunces',Georgia,serif;
+  --body:'Inter',system-ui,sans-serif;
+  --max:1280px;
+}
+
+html{font-size:19px;scroll-behavior:smooth}
+
+body{
+  font-family:var(--body);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+body::after{
+  content:"";
+  position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;line-height:1.1;letter-spacing:-0.02em}
+h1 em, h2 em{font-style:italic;color:var(--accent)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+svg{display:block}
+img{display:block;max-width:100%}
+
+/* ================= HEADER ================= */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(14,13,11,0.82);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:var(--max);margin:0 auto;padding:18px 40px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+
+/* ---------- SS MONOGRAM ICON ---------- */
+.brand-mark{
+  width:44px;height:44px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:grid;place-items:center;position:relative;flex-shrink:0;
+  box-shadow:0 4px 20px rgba(232,183,92,0.2);
+  overflow:hidden;
+}
+.ss-mark{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.3rem;
+  line-height:1;
+  letter-spacing:-0.06em;
+  color:#0e0d0b;
+  display:block;
+  transform:translateY(-1px) translateX(-1px);
+  user-select:none;
+  pointer-events:none;
+}
+
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:var(--display);font-size:1.15rem;font-weight:600;letter-spacing:-0.01em}
+.brand-sub{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+.tabs{display:flex;gap:2px;background:rgba(255,255,255,0.03);border:1px solid var(--line);padding:5px;border-radius:12px}
+.tab{
+  padding:10px 22px;background:transparent;border:none;cursor:pointer;
+  color:var(--muted);font-size:0.88rem;font-weight:500;letter-spacing:0.01em;
+  border-radius:8px;transition:all 0.2s ease;
+}
+.tab:hover{color:var(--text-2)}
+.tab.active{
+  background:var(--surface-2);color:var(--text);
+  box-shadow:0 2px 10px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* ================= LAYOUT ================= */
+main{max-width:var(--max);margin:0 auto;padding:0 40px}
+.panel{display:none;padding:70px 0 110px}
+.panel.active{display:block;animation:panelIn 0.5s cubic-bezier(0.16,1,0.3,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:0.78rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+
+.section-head{margin-bottom:56px;max-width:720px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head.center .eyebrow::before{display:none}
+.section-head h2{
+  font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:500;
+  margin-bottom:16px;letter-spacing:-0.03em;line-height:1.05;
+}
+.section-head p{color:var(--muted);font-size:1.08rem;line-height:1.65}
+
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 32px;border-radius:12px;border:none;
+  font-size:0.95rem;font-weight:600;letter-spacing:0.01em;
+  cursor:pointer;transition:all 0.25s ease;text-decoration:none;
+}
+.btn-primary{
+  background:var(--accent);color:var(--bg);
+  box-shadow:0 4px 24px rgba(232,183,92,0.25);
+}
+.btn-primary:hover{background:#f0c468;transform:translateY(-2px);box-shadow:0 8px 32px rgba(232,183,92,0.35)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line-2)}
+.btn-ghost:hover{background:var(--surface);border-color:var(--accent)}
+
+/* ================= HOME HERO ================= */
+.hero{
+  display:grid;grid-template-columns:1.1fr 0.9fr;gap:70px;align-items:center;
+  padding:50px 0 80px;
+}
+.hero h1{
+  font-size:clamp(3rem,6.5vw,5.6rem);font-weight:400;
+  letter-spacing:-0.035em;line-height:0.98;margin-bottom:28px;
+}
+.hero h1 em{font-weight:500}
+.hero-lead{color:var(--text-2);font-size:1.18rem;line-height:1.65;max-width:540px;margin-bottom:40px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+.hero-visual{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6),0 0 0 1px var(--line);
+  aspect-ratio:5/6;
+}
+.hero-visual svg,
+.hero-visual img{
+  width:100%;height:100%;display:block;
+  object-fit:cover;object-position:center;
+}
+.hero-badge{
+  position:absolute;top:22px;left:22px;z-index:2;
+  background:rgba(14,13,11,0.75);backdrop-filter:blur(12px);
+  border:1px solid var(--line-2);border-radius:999px;
+  padding:8px 16px;font-size:0.75rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);
+}
+
+/* ================= STATS ================= */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);overflow:hidden;
+  margin-bottom:110px;
+}
+.stat{padding:40px 28px;border-right:1px solid var(--line);position:relative}
+.stat:last-child{border-right:none}
+.stat::before{
+  content:"";position:absolute;top:0;left:28px;right:28px;height:2px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.stat:hover::before{opacity:1}
+.stat-num{
+  font-family:var(--display);font-size:clamp(2rem,3.5vw,2.8rem);
+  font-weight:500;line-height:1;letter-spacing:-0.03em;margin-bottom:10px;
+}
+.stat-num em{font-style:italic;color:var(--accent)}
+.stat-lbl{font-size:0.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:500}
+
+/* ================= CARDS ================= */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:32px;
+  transition:all 0.35s cubic-bezier(0.16,1,0.3,1);
+  position:relative;overflow:hidden;
+}
+.card:hover{
+  transform:translateY(-4px);border-color:var(--line-2);
+  background:var(--surface-2);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* CARD ICON — inline SVG only (no local files) */
+.card .icon{
+  width:52px;height:52px;border-radius:12px;
+  background:var(--accent-soft);display:grid;place-items:center;
+  color:var(--accent);margin-bottom:24px;
+  overflow:hidden;position:relative;
+}
+.card .icon svg{
+  width:26px;height:26px;
+  stroke:currentColor;fill:none;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;
+  transition:transform 0.4s ease;
+}
+.card:hover .icon svg{transform:scale(1.12)}
+
+.card h3{font-size:1.35rem;font-weight:500;margin-bottom:12px;letter-spacing:-0.02em}
+.card p{color:var(--muted);font-size:1rem;line-height:1.65}
+
+/* image card */
+.img-card{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.img-card .img{aspect-ratio:16/10;position:relative;overflow:hidden;background:var(--surface-2)}
+.img-card .img svg,
+.img-card .img img{
+  width:100%;height:100%;display:block;object-fit:cover;
+  transition:transform 0.5s ease;
+}
+.img-card:hover .img svg,
+.img-card:hover .img img{transform:scale(1.04)}
+.img-card .body{padding:28px}
+.img-card h3{font-size:1.3rem;font-weight:500;margin-bottom:10px;letter-spacing:-0.02em}
+.img-card p{color:var(--muted);font-size:0.95rem;line-height:1.65}
+.img-card ul{margin-top:16px;padding-left:0;list-style:none}
+.img-card ul li{
+  padding:7px 0 7px 22px;position:relative;
+  color:var(--text-2);font-size:0.9rem;
+}
+.img-card ul li::before{
+  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%) rotate(45deg);
+  width:7px;height:7px;background:var(--accent);border-radius:1px;
+}
+.img-card .note{
+  margin-top:16px;padding:12px 14px;
+  background:var(--accent-soft);border-left:3px solid var(--accent);
+  border-radius:6px;font-size:0.85rem;color:var(--text-2);
+}
+
+/* ================= PROCESS ================= */
+.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:20px;border-top:1px solid var(--line)}
+.step{padding:40px 24px 40px 0;border-right:1px solid var(--line);position:relative}
+.step:last-child{border-right:none}
+.step .n{
+  font-family:var(--display);font-size:0.85rem;font-weight:600;
+  letter-spacing:0.15em;color:var(--accent);margin-bottom:22px;display:block;
+}
+.step h3{font-size:1.3rem;font-weight:500;margin-bottom:10px;letter-spacing:-0.02em}
+.step p{color:var(--muted);font-size:0.95rem;line-height:1.6}
+
+/* ================= QUOTE ================= */
+.pull-quote{
+  margin-top:70px;padding:56px 48px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);position:relative;
+}
+.pull-quote::before{
+  content:"“";position:absolute;top:8px;left:32px;
+  font-family:var(--display);font-size:6rem;line-height:1;
+  color:var(--accent);opacity:0.35;font-style:italic;
+}
+.pull-quote p{
+  font-family:var(--display);font-size:clamp(1.3rem,2.2vw,1.75rem);
+  font-weight:400;font-style:italic;line-height:1.45;
+  letter-spacing:-0.01em;margin-bottom:24px;position:relative;z-index:1;
+}
+.pull-quote cite{
+  font-style:normal;font-size:0.9rem;font-weight:500;
+  color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;
+}
+
+/* ================= CTA BANNER ================= */
+.cta-banner{
+  margin-top:90px;padding:64px 56px;
+  background:linear-gradient(135deg,var(--surface-2),var(--surface));
+  border:1px solid var(--line-2);border-radius:var(--r-lg);
+  display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+}
+.cta-banner::before{
+  content:"";position:absolute;top:-50%;right:-10%;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent-soft),transparent 70%);
+  pointer-events:none;
+}
+.cta-banner h2{
+  font-size:clamp(1.8rem,3vw,2.4rem);font-weight:500;
+  margin-bottom:10px;letter-spacing:-0.02em;position:relative;
+}
+.cta-banner p{color:var(--muted);font-size:1.05rem;position:relative}
+
+/* ================= ESTIMATE ================= */
+.est-layout{display:grid;grid-template-columns:1.1fr 0.9fr;gap:32px;align-items:start}
+
+.estimator{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:44px;
+}
+.estimator h3{font-size:1.5rem;font-weight:500;margin-bottom:8px;letter-spacing:-0.02em}
+.estimator .sub{color:var(--muted);font-size:0.95rem;margin-bottom:36px}
+
+.field{margin-bottom:28px}
+.field label{
+  display:block;font-size:0.78rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;
+}
+.field select{
+  width:100%;padding:16px 18px;border-radius:var(--r-sm);
+  background:var(--bg-2);color:var(--text);
+  border:1px solid var(--line-2);
+  font-family:var(--body);font-size:1rem;cursor:pointer;
+  transition:border-color 0.2s;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e8b75c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 18px center;padding-right:44px;
+}
+.field select:focus{outline:none;border-color:var(--accent)}
+
+input[type=range]{
+  width:100%;-webkit-appearance:none;appearance:none;
+  height:6px;background:var(--surface-3);border-radius:3px;
+  outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--accent);border:3px solid var(--bg);
+  box-shadow:0 0 0 2px var(--accent),0 4px 12px rgba(232,183,92,0.4);
+  cursor:grab;
+}
+input[type=range]::-moz-range-thumb{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--accent);border:3px solid var(--bg);
+  box-shadow:0 0 0 2px var(--accent);cursor:grab;
+}
+.range-labels{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:14px;font-size:0.88rem;color:var(--muted);
+}
+.range-labels b{color:var(--accent);font-weight:600;font-size:1rem}
+
+.est-result{
+  background:linear-gradient(135deg,var(--bg-2),var(--surface));
+  border:1px solid var(--line-2);border-radius:var(--r-md);
+  padding:32px;text-align:center;margin-top:12px;
+}
+.est-result .lbl{
+  font-size:0.78rem;font-weight:600;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:14px;
+}
+.est-result .amount{
+  font-family:var(--display);font-size:clamp(2rem,4vw,2.8rem);
+  font-weight:500;letter-spacing:-0.03em;line-height:1;color:var(--accent);
+}
+.est-note{margin-top:18px;font-size:0.85rem;color:var(--muted);line-height:1.5}
+
+.pricing-block{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);overflow:hidden;
+}
+.pricing-block h3{
+  padding:24px 28px;font-size:1.15rem;font-weight:500;
+  border-bottom:1px solid var(--line);letter-spacing:-0.01em;
+}
+.price-row{
+  display:flex;justify-content:space-between;gap:16px;
+  padding:16px 28px;border-bottom:1px solid var(--line);
+  font-size:0.95rem;
+}
+.price-row:last-child{border-bottom:none}
+.price-row span:first-child{color:var(--text-2)}
+.price-row span:last-child{color:var(--accent);font-weight:600;white-space:nowrap}
+
+/* ================= ABOUT ================= */
+.about-brand{
+  display:flex;align-items:center;gap:22px;
+  padding:26px 28px;margin-bottom:44px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);
+}
+.about-logo{
+  width:84px;height:84px;border-radius:16px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 6px 24px rgba(232,183,92,0.25);
+}
+.about-logo .ss-mark{
+  font-size:2.35rem;
+  letter-spacing:-0.07em;
+}
+.about-brand-name{
+  font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2rem);
+  font-weight:600;letter-spacing:-0.02em;line-height:1.1;
+}
+.about-brand-sub{
+  font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;margin-top:6px;
+}
+
+.about-hero{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:80px}
+.about-hero h2{
+  font-size:clamp(2.2rem,4vw,3rem);font-weight:500;
+  margin-bottom:24px;letter-spacing:-0.03em;
+}
+.about-hero p{color:var(--text-2);font-size:1.08rem;margin-bottom:20px;line-height:1.7}
+.about-visual{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5}
+.about-visual svg,
+.about-visual img{width:100%;height:100%;display:block;object-fit:cover}
+
+.info-block{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);overflow:hidden;margin-top:36px;
+}
+.info-row{
+  display:flex;justify-content:space-between;gap:20px;
+  padding:20px 28px;border-bottom:1px solid var(--line);
+  font-size:0.98rem;align-items:center;
+}
+.info-row:last-child{border-bottom:none}
+.info-row .k{color:var(--muted);font-size:0.82rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase}
+.info-row .v{font-weight:500;text-align:right;color:var(--text)}
+.info-row a{color:var(--accent);transition:opacity 0.2s}
+.info-row a:hover{opacity:0.7}
+
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:40px}
+.value-card{
+  padding:32px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);transition:all 0.3s;
+}
+.value-card:hover{background:var(--surface-2);border-color:var(--line-2)}
+.value-card h3{
+  font-family:var(--display);font-size:1.3rem;font-weight:500;
+  margin-bottom:12px;letter-spacing:-0.02em;
+  display:flex;align-items:center;gap:12px;
+}
+.value-card h3::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--accent);flex-shrink:0;
+}
+.value-card p{color:var(--muted);font-size:0.98rem;line-height:1.65}
+
+.areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.area-chip{
+  padding:10px 20px;background:var(--surface);
+  border:1px solid var(--line-2);border-radius:999px;
+  font-size:0.9rem;font-weight:500;color:var(--text-2);
+  transition:all 0.25s;
+}
+.area-chip:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+/* ================= CONTACT ================= */
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+
+.contact-info-block{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:36px;
+}
+.contact-info-block h3{font-size:1.3rem;font-weight:500;margin-bottom:28px;letter-spacing:-0.02em}
+.contact-line{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.contact-line:last-child{border-bottom:none}
+.contact-line .ic{
+  width:40px;height:40px;flex-shrink:0;border-radius:10px;
+  background:var(--accent-soft);display:grid;place-items:center;
+  color:var(--accent);
+}
+.contact-line .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.contact-line strong{
+  display:block;font-size:0.72rem;font-weight:600;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;
+}
+.contact-line span,.contact-line a{font-size:0.98rem;color:var(--text-2);line-height:1.5;text-decoration:none}
+.contact-line a:hover{color:var(--accent)}
+
+.hours-block{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:36px;margin-top:24px;
+}
+.hours-block h3{font-size:1.15rem;font-weight:500;margin-bottom:20px;letter-spacing:-0.02em}
+.hours-row{
+  display:flex;justify-content:space-between;
+  padding:12px 0;border-bottom:1px solid var(--line);
+  font-size:0.95rem;
+}
+.hours-row:last-child{border-bottom:none}
+.hours-row span:first-child{color:var(--muted)}
+.hours-row span:last-child{font-weight:500;color:var(--text)}
+
+.form-block{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:44px;
+}
+.form-block h3{font-size:1.4rem;font-weight:500;margin-bottom:30px;letter-spacing:-0.02em}
+
+.fg{margin-bottom:22px}
+.fg label{
+  display:block;font-size:0.75rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;
+}
+.fg input,.fg select,.fg textarea{
+  width:100%;padding:15px 18px;border-radius:var(--r-sm);
+  background:var(--bg-2);color:var(--text);
+  border:1px solid var(--line-2);
+  font-family:var(--body);font-size:0.98rem;
+  outline:none;transition:border-color 0.2s;
+}
+.fg textarea{min-height:130px;resize:vertical}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:var(--accent);background:var(--surface-3);
+}
+.submit-btn{
+  width:100%;padding:17px;border-radius:var(--r-sm);border:none;
+  background:var(--accent);color:var(--bg);
+  font-family:inherit;font-size:0.98rem;font-weight:600;
+  cursor:pointer;transition:all 0.25s;
+  box-shadow:0 4px 24px rgba(232,183,92,0.25);
+}
+.submit-btn:hover{background:#f0c468;transform:translateY(-1px);box-shadow:0 6px 28px rgba(232,183,92,0.4)}
+.submit-btn:disabled{background:#4ade80;color:#062a10;box-shadow:none;transform:none;cursor:default}
+
+/* FAQ */
+.faq-section{margin-top:80px}
+.faq-section h3{
+  font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:500;
+  margin-bottom:32px;letter-spacing:-0.02em;
+}
+.faq-item{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-md);margin-bottom:12px;overflow:hidden;
+  transition:border-color 0.2s;
+}
+.faq-item:hover{border-color:var(--line-2)}
+.faq-item.open{border-color:var(--accent)}
+.faq-q{
+  width:100%;padding:22px 28px;background:transparent;border:none;
+  color:var(--text);font-size:1.02rem;font-weight:500;font-family:inherit;
+  text-align:left;cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;gap:16px;letter-spacing:-0.01em;
+}
+.faq-q .plus{
+  font-family:var(--display);font-size:1.5rem;color:var(--accent);
+  transition:transform 0.3s;font-weight:400;line-height:1;flex-shrink:0;
+}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height 0.35s ease;
+  padding:0 28px;color:var(--muted);font-size:0.98rem;line-height:1.7;
+}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:24px}
+
+/* ================= FOOTER ================= */
+.site-footer{border-top:1px solid var(--line);margin-top:40px;background:var(--bg-2)}
+.footer-inner{
+  max-width:var(--max);margin:0 auto;padding:64px 40px 32px;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;
+}
+.footer-col h4{
+  font-size:0.78rem;font-weight:600;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:18px;
+  font-family:var(--body);
+}
+.footer-col p,.footer-col a{font-size:0.95rem;color:var(--muted);line-height:1.7}
+.footer-col a:hover{color:var(--accent)}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-bottom{
+  max-width:var(--max);margin:0 auto;padding:24px 40px 32px;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:0.85rem;color:var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1080px){
+  html{font-size:17px}
+  .hero{grid-template-columns:1fr;gap:48px;padding:30px 0 60px}
+  .hero-visual{max-width:520px;margin:0 auto;width:100%}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  .est-layout,.about-hero,.contact-layout{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .footer-inner > div:first-child{grid-column:1/-1}
+}
+
+@media(max-width:720px){
+  html{font-size:16px}
+  .header-inner{padding:14px 20px;flex-wrap:wrap}
+  .brand-name{font-size:1rem}
+  .brand-mark{width:40px;height:40px}
+  .ss-mark{font-size:1.15rem}
+  .tabs{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;justify-content:flex-start}
+  .tab{padding:9px 14px;font-size:0.82rem;white-space:nowrap}
+  main{padding:0 20px}
+  .panel{padding:50px 0 80px}
+  .cta-banner{padding:40px 28px;flex-direction:column;align-items:flex-start}
+  .estimator,.form-block,.contact-info-block,.pull-quote{padding:28px 24px}
+  .process{grid-template-columns:1fr}
+  .step{border-right:none;border-bottom:1px solid var(--line);padding:28px 0}
+  .step:last-child{border-bottom:none}
+  .footer-inner{padding:48px 20px 24px;grid-template-columns:1fr}
+  .footer-bottom{padding:20px 20px;flex-direction:column;text-align:center}
+  .pull-quote::before{font-size:4rem;left:20px;top:4px}
+  .btn{width:100%;justify-content:center}
+  .hero-actions{flex-direction:column}
+  .about-brand{flex-direction:column;text-align:center;padding:22px}
+  .about-logo{width:72px;height:72px}
+  .about-logo .ss-mark{font-size:2rem}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.001ms!important;transition-duration:0.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="brand" onclick="go('home');return false;">
+      <span class="brand-mark" aria-hidden="true"><span class="ss-mark">SS</span></span>
+      <span class="brand-text">
+        <span class="brand-name">Sakaar Solar</span>
+        <span class="brand-sub">Asphalt &amp; Road Paving</span>
+      </span>
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="Main navigation">
+      <button class="tab active" data-tab="home"     role="tab" aria-selected="true">Home</button>
+      <button class="tab"        data-tab="services" role="tab" aria-selected="false">Services</button>
+      <button class="tab"        data-tab="estimate" role="tab" aria-selected="false">Estimate</button>
+      <button class="tab"        data-tab="about"    role="tab" aria-selected="false">About</button>
+      <button class="tab"        data-tab="contact"  role="tab" aria-selected="false">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="panel active" id="panel-home">
+
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Est. 2008 · Agoura Hills, CA</span>
+      <h1>Roads that <em>outlast</em> the years.</h1>
+      <p class="hero-lead">Asphalt paving, resurfacing and striping for driveways, parking lots and private roads — built on proper base, done by crews that stay on the job.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="go('contact')">Request a Quote →</button>
+        <button class="btn btn-ghost" onclick="go('services')">View Services</button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <span class="hero-badge">Fresh lay · Golden hour</span>
+      <img
+        src="hero.jpg"
+        alt="Freshly paved asphalt road at golden hour"
+        loading="eager"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=900&q=80'">
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num" data-count="2.4" data-suffix="M" data-decimals="1">0</div><div class="stat-lbl">Sq Ft Paved</div></div>
+    <div class="stat"><div class="stat-num" data-count="480" data-suffix="+">0</div><div class="stat-lbl">Projects Done</div></div>
+    <div class="stat"><div class="stat-num" data-count="18" data-suffix=" yrs">0</div><div class="stat-lbl">In Business</div></div>
+    <div class="stat"><div class="stat-num" data-count="98" data-suffix="%">0</div><div class="stat-lbl">On-Time</div></div>
+  </div>
+
+  <div class="section-head">
+    <span class="eyebrow">What We Do</span>
+    <h2>Everything asphalt, <em>done right</em>.</h2>
+    <p>From a single driveway to a multi-acre lot — base prep, hot-mix lay and the finishing details that keep pavement serviceable for decades.</p>
+  </div>
+
+  <!-- HOME CARDS: inline SVG icons, no local files -->
+  <div class="grid-3">
+
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 20L21 4"/>
+          <path d="M7 16l10-10"/>
+          <circle cx="19" cy="19" r="2"/>
+          <circle cx="5" cy="5" r="2"/>
+        </svg>
+      </div>
+      <h3>New Paving</h3>
+      <p>Grading, base prep and hot-mix asphalt for driveways, access roads and new lots.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 6h16"/>
+          <path d="M4 12h16" stroke-dasharray="3 3"/>
+          <path d="M4 18h16"/>
+        </svg>
+      </div>
+      <h3>Resurfacing</h3>
+      <p>Overlay worn pavement without a full tear-out. Fast turnaround, clean finish.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3s6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 6-10 6-10z"/>
+        </svg>
+      </div>
+      <h3>Sealcoating</h3>
+      <p>Commercial-grade sealer that blocks UV, water and oxidation — the cheapest way to extend pavement life.</p>
+    </div>
+  </div>
+
+  <div class="section-head" style="margin-top:100px">
+    <span class="eyebrow">How It Works</span>
+    <h2>Four steps. <em>No surprises.</em></h2>
+  </div>
+
+  <div class="process">
+    <div class="step"><span class="n">01 — CALL</span><h3>Send the Details</h3><p>Address and rough size. We reply the same day.</p></div>
+    <div class="step"><span class="n">02 — VISIT</span><h3>Free Site Visit</h3><p>We measure, check the base and flag drainage issues.</p></div>
+    <div class="step"><span class="n">03 — QUOTE</span><h3>Written Quote</h3><p>Itemized price with thickness and tonnage stated.</p></div>
+    <div class="step"><span class="n">04 — PAVE</span><h3>We Pave</h3><p>Crew arrives on schedule, finishes the job, cleans up.</p></div>
+  </div>
+
+  <div class="pull-quote">
+    <p>They resurfaced our whole parking lot over a weekend and we were back open Monday morning. Clean work, fair price, no drama.</p>
+    <cite>— Property Manager, Thousand Oaks</cite>
+  </div>
+
+  <div class="cta-banner">
+    <div>
+      <h2>Ready to get started?</h2>
+      <p>Free estimates. Honest numbers. No pressure.</p>
+    </div>
+    <button class="btn btn-primary" onclick="go('contact')">Request a Quote →</button>
+  </div>
+
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="panel" id="panel-services">
+
+  <div class="section-head">
+    <span class="eyebrow">Our Services</span>
+    <h2>Full-service <em>asphalt</em>.</h2>
+    <p>Owned equipment, small accountable crews, and workmanship we put our name behind.</p>
+  </div>
+
+  <div class="grid-2">
+
+    <article class="img-card">
+      <div class="img">
+        <img src="service-1.jpg" alt="New asphalt paving"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516216628859-9bccecab13ca?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="body">
+        <h3>New Asphalt Paving</h3>
+        <p>Full installation from bare ground to finished surface.</p>
+        <ul>
+          <li>Site grading and excavation</li>
+          <li>Aggregate base compacted in lifts</li>
+          <li>Hot-mix asphalt placed and rolled</li>
+          <li>Clean edges and proper drainage</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="img-card">
+      <div class="img">
+        <img src="service-resurfacing.jpg" alt="Asphalt milling and overlay resurfacing work"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="body">
+        <h3>Resurfacing / Overlay</h3>
+        <p>Bring worn pavement back to life — no full tear-out required. We mill, level and overlay for a surface that looks new and performs like new.</p>
+        <ul>
+          <li>Milling of the existing surface</li>
+          <li>Tack coat for proper bonding</li>
+          <li>1.5"–2" hot-mix asphalt overlay</li>
+          <li>Leveling of low spots, ruts and birdbaths</li>
+          <li>Crack sealing before overlay</li>
+          <li>Edge restoration and clean transitions</li>
+        </ul>
+        <div class="note">
+          <strong>Best for:</strong> parking lots, driveways and private roads with solid base but a weathered, cracked or raveled surface.
+        </div>
+      </div>
+    </article>
+
+    <article class="img-card">
+      <div class="img">
+        <img src="service-3.jpg" alt="Sealcoating application"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="body">
+        <h3>Sealcoating</h3>
+        <p>Commercial-grade sealer that blocks UV, water and oxidation.</p>
+        <ul>
+          <li>Surface cleaning and prep</li>
+          <li>Oil spot priming</li>
+          <li>Two-coat application</li>
+          <li>Recommended every 2–3 years</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="img-card">
+      <div class="img">
+        <img src="service-4.jpg" alt="Crack and pothole repair"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="body">
+        <h3>Crack &amp; Pothole Repair</h3>
+        <p>Clean-out, tack and fill that holds through the wet season.</p>
+        <ul>
+          <li>Routed and blown-out cracks</li>
+          <li>Hot-pour rubberized filler</li>
+          <li>Saw-cut and hot patch potholes</li>
+          <li>Seam sealing on all patches</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="img-card">
+      <div class="img">
+        <img src="service-5.jpg" alt="Parking lot line striping"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="body">
+        <h3>Line Striping</h3>
+        <p>Crisp markings that meet code and look sharp.</p>
+        <ul>
+          <li>ADA accessible stalls</li>
+          <li>Fire lanes and no-parking zones</li>
+          <li>Directional arrows</li>
+          <li>Painted or thermoplastic</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="img-card">
+      <div class="img">
+        <img src="service-6.jpg" alt="Parking lot maintenance"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="body">
+        <h3>Lot Maintenance</h3>
+        <p>Scheduled upkeep so the lot never gets ahead of you.</p>
+        <ul>
+          <li>Annual inspections</li>
+          <li>Crack sealing programs</li>
+          <li>Periodic sealcoat refresh</li>
+          <li>Stripe touch-ups</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="cta-banner" style="margin-top:80px">
+    <div>
+      <h2>Not sure what you need?</h2>
+      <p>Send us a photo and we'll tell you straight.</p>
+    </div>
+    <button class="btn btn-primary" onclick="go('contact')">Ask Us →</button>
+  </div>
+
+</section>
+
+<!-- ================= ESTIMATE ================= -->
+<section class="panel" id="panel-estimate">
+
+  <div class="section-head">
+    <span class="eyebrow">Quick Estimate</span>
+    <h2>Get a <em>ballpark</em> in seconds.</h2>
+    <p>Move the slider, pick a service — the range updates live. Real pricing confirmed with a free site visit.</p>
+  </div>
+
+  <div class="est-layout">
+
+    <div class="estimator">
+      <h3>Estimate Your Project</h3>
+      <p class="sub">Rough numbers — accurate enough to budget by.</p>
+
+      <div class="field">
+        <label for="area">Area to be treated</label>
+        <input type="range" id="area" min="500" max="25000" step="100" value="4000">
+        <div class="range-labels">
+          <span>500 sq ft</span>
+          <span><b id="areaOut">4,000</b> sq ft</span>
+          <span>25,000 sq ft</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="service">Service type</label>
+        <select id="service">
+          <option value="paving">New Asphalt Paving</option>
+          <option value="resurface">Resurfacing / Overlay</option>
+          <option value="sealcoat">Sealcoating</option>
+          <option value="striping">Line Striping Only</option>
+        </select>
+      </div>
+
+      <div class="est-result">
+        <div class="lbl">Estimated range</div>
+        <div class="amount" id="estOut">$24,000 – $44,000</div>
+      </div>
+      <p class="est-note">Depends on site access, base condition, thickness and haul distance. Free on-site measure confirms exact numbers.</p>
+    </div>
+
+    <div>
+      <div class="pricing-block">
+        <h3>Typical Price Ranges</h3>
+        <div class="price-row"><span>New asphalt paving</span><span>$6 – $11 / sq ft</span></div>
+        <div class="price-row"><span>Resurfacing / overlay</span><span>$3 – $6 / sq ft</span></div>
+        <div class="price-row"><span>Sealcoating (2 coats)</span><span>$1.50 – $3 / sq ft</span></div>
+        <div class="price-row"><span>Crack filling</span><span>$2 – $4 / linear ft</span></div>
+        <div class="price-row"><span>Line striping</span><span>$0.80 – $2 / sq ft</span></div>
+        <div class="price-row"><span>Pothole patch (hot)</span><span>$150 – $450 each</span></div>
+      </div>
+
+      <div class="pricing-block" style="margin-top:24px">
+        <h3>What Affects the Price</h3>
+        <div class="price-row"><span>Site access for equipment</span><span>Easy / Tight</span></div>
+        <div class="price-row"><span>Base condition</span><span>Sound / Failing</span></div>
+        <div class="price-row"><span>Asphalt thickness</span><span>1.5" – 3"</span></div>
+        <div class="price-row"><span>Drainage work needed</span><span>Yes / No</span></div>
+        <div class="price-row"><span>Distance from yard</span><span>Local / Far</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cta-banner">
+    <div>
+      <h2>Want an exact number?</h2>
+      <p>Book a free on-site measure — usually within 48 hours.</p>
+    </div>
+    <button class="btn btn-primary" onclick="go('contact')">Book a Visit →</button>
+  </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="panel" id="panel-about">
+
+  <!-- ABOUT BRAND — SS monogram -->
+  <div class="about-brand">
+    <div class="about-logo" aria-hidden="true"><span class="ss-mark">SS</span></div>
+    <div>
+      <div class="about-brand-name">Sakaar Solar</div>
+      <div class="about-brand-sub">Asphalt &amp; Road Paving</div>
+    </div>
+  </div>
+
+  <div class="about-hero">
+    <div>
+      <span class="eyebrow">About Us</span>
+      <h2>A local crew that shows up and finishes the job.</h2>
+      <p>Sakaar Solar is an asphalt paving and roadworks company based in Agoura Hills, California. We handle driveways, parking lots and private roads — from base prep all the way through final striping.</p>
+      <p>Small crews. Owned equipment. Proper compaction and drainage. That's how pavement lasts fifteen years instead of three.</p>
+      <p>We don't sub out the work and we don't disappear after the invoice. If something's not right, we come back and fix it.</p>
+
+      <div class="info-block">
+        <div class="info-row"><span class="k">Address</span><span class="v">5401 Fairview Pl, 91301 United States</span></div>
+        <div class="info-row"><span class="k">Phone (US)</span><span class="v"><a href="tel:+17344048952">+1 (734) 404-8952</a></span></div>
+        <div class="info-row"><span class="k">Phone (UK)</span><span class="v"><a href="tel:+447735876911">+44 7735 876911</a></span></div>
+        <div class="info-row"><span class="k">Email</span><span class="v"><a href="mailto:contact@ssolar.cc">contact@ssolar.cc</a></span></div>
+        <div class="info-row"><span class="k">Website</span><span class="v"><a href="https://ssolar.cc" target="_blank">ssolar.cc</a></span></div>
+      </div>
+    </div>
+
+    <div class="about-visual">
+      <img src="about.jpg"
+           alt="Freshly paved parking lot with crisp line markings"
+           loading="lazy"
+           onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=900&q=80'">
+    </div>
+  </div>
+
+  <div class="section-head">
+    <span class="eyebrow">What We Stand For</span>
+    <h2>Three things we <em>refuse</em> to compromise.</h2>
+  </div>
+
+  <div class="values-grid">
+    <div class="value-card">
+      <h3>Proper Base Prep</h3>
+      <p>Most pavement failures start under the surface. We compact base in lifts and check grade before a single ton goes down.</p>
+    </div>
+    <div class="value-card">
+      <h3>Straight Answers</h3>
+      <p>If a repair is enough, we'll say so instead of selling a full rebuild. If the base is gone, we'll tell you that too.</p>
+    </div>
+    <div class="value-card">
+      <h3>We Come Back</h3>
+      <p>Workmanship warranty on all new paving and overlays. If something goes wrong, we're the ones who fix it.</p>
+    </div>
+  </div>
+
+  <div class="section-head" style="margin-top:90px">
+    <span class="eyebrow">Service Area</span>
+    <h2>Los Angeles &amp; <em>Ventura County</em>.</h2>
+  </div>
+
+  <div class="areas">
+    <span class="area-chip">Agoura Hills</span>
+    <span class="area-chip">Oak Park</span>
+    <span class="area-chip">Thousand Oaks</span>
+    <span class="area-chip">Calabasas</span>
+    <span class="area-chip">Malibu</span>
+    <span class="area-chip">Westlake Village</span>
+    <span class="area-chip">Simi Valley</span>
+    <span class="area-chip">Woodland Hills</span>
+    <span class="area-chip">Newbury Park</span>
+  </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="panel" id="panel-contact">
+
+  <div class="section-head">
+    <span class="eyebrow">Get In Touch</span>
+    <h2>Let's talk about <em>your lot</em>.</h2>
+    <p>Send us the address and rough size — we'll come out and quote it. Usually within two business days.</p>
+  </div>
+
+  <div class="contact-layout">
+
+    <div>
+      <div class="contact-info-block">
+        <h3>Contact Details</h3>
+        <div class="contact-line">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-8 8-14a8 8 0 1 0-16 0c0 6 8 14 8 14z"/><circle cx="12" cy="8" r="3"/></svg></div>
+          <div><strong>Address</strong><span>5401 Fairview Pl, 91301 United States</span></div>
+        </div>
+        <div class="contact-line">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.7.6 2.5a2 2 0 0 1-.4 2.1L8.1 9.5a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.6.5 2.5.6a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><strong>Phone</strong><a href="tel:+17344048952">+1 (734) 404-8952</a><br><a href="tel:+447735876911">+44 7735 876911</a></div>
+        </div>
+        <div class="contact-line">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><strong>Email</strong><a href="mailto:contact@ssolar.cc">contact@ssolar.cc</a></div>
+        </div>
+      </div>
+
+      <div class="hours-block">
+        <h3>Business Hours</h3>
+        <div class="hours-row"><span>Monday – Friday</span><span>7:00 AM – 6:00 PM</span></div>
+        <div class="hours-row"><span>Saturday</span><span>8:00 AM – 2:00 PM</span></div>
+        <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+        <div class="hours-row"><span>Emergency repairs</span><span>Call anytime</span></div>
+      </div>
+    </div>
+
+    <div>
+      <form class="form-block" onsubmit="sendForm(event)">
+        <h3>Request an Estimate</h3>
+        <div class="fg"><label for="name">Your Name</label><input id="name" type="text" placeholder="Jane Doe" required></div>
+        <div class="fg"><label for="email">Email</label><input id="email" type="email" placeholder="jane@example.com" required></div>
+        <div class="fg"><label for="phone">Phone (optional)</label><input id="phone" type="tel" placeholder="(555) 123-4567"></div>
+        <div class="fg">
+          <label for="type">Service Needed</label>
+          <select id="type">
+            <option>New Asphalt Paving</option>
+            <option>Resurfacing / Overlay</option>
+            <option>Sealcoating</option>
+            <option>Crack &amp; Pothole Repair</option>
+            <option>Line Striping</option>
+            <option>Lot Maintenance</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="fg"><label for="msg">Site Address &amp; Approx. Size</label><textarea id="msg" placeholder="e.g. 5401 Fairview Pl — about 8,000 sq ft, needs overlay and restriping" required></textarea></div>
+        <button type="submit" class="submit-btn" id="sendBtn">Send Request →</button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="faq-section">
+    <h3>Frequently Asked</h3>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How long does a driveway take? <span class="plus">+</span></button>
+      <div class="faq-a"><p>A standard residential driveway is usually 1–2 days depending on size, base prep and weather. New construction with full base work can take 3–4 days.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How soon can I drive on it? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Typically 24–48 hours after the final roll for foot traffic, and 72 hours for vehicles. We'll give you the exact window before we leave.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Do you work in the rain? <span class="plus">+</span></button>
+      <div class="faq-a"><p>No — asphalt needs a dry surface to bond properly. If weather turns, we reschedule at no cost to you.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Do I need a permit? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Most residential driveways don't, but commercial lots and anything touching a public right-of-way usually do. We'll tell you what applies and can handle the filing.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Is there a warranty? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Yes — workmanship warranty on all new paving and overlays. Terms depend on the job scope and are stated in your written quote.</p></div>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Sakaar Solar</h4>
+      <p>Asphalt paving, sealcoating and striping for driveways, parking lots and private roads in Agoura Hills and surrounding areas.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>5401 Fairview Pl, 91301</li>
+        <li><a href="tel:+17344048952">+1 (734) 404-8952</a></li>
+        <li><a href="tel:+447735876911">+44 7735 876911</a></li>
+        <li><a href="mailto:contact@ssolar.cc">contact@ssolar.cc</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="#" onclick="go('home');return false;">Home</a></li>
+        <li><a href="#" onclick="go('services');return false;">Services</a></li>
+        <li><a href="#" onclick="go('estimate');return false;">Estimate</a></li>
+        <li><a href="#" onclick="go('about');return false;">About</a></li>
+        <li><a href="#" onclick="go('contact');return false;">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Sakaar Solar — Asphalt Paving. All rights reserved.</span>
+    <span>5401 Fairview Pl · 91301 United States</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- TABS ---------- */
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.panel');
+
+function go(name) {
+  tabs.forEach(t => {
+    const on = t.dataset.tab === name;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on);
+  });
+  panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'home') startCounters();
+}
+tabs.forEach(t => t.addEventListener('click', () => go(t.dataset.tab)));
+
+/* ---------- STAT COUNTERS ---------- */
+let countersDone = false;
+function startCounters() {
+  if (countersDone) return;
+  countersDone = true;
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const duration = 1600;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = (decimals ? val.toFixed(decimals) : Math.floor(val).toLocaleString()) + (p === 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+/* ---------- ESTIMATOR ---------- */
+const area = document.getElementById('area');
+const areaOut = document.getElementById('areaOut');
+const service = document.getElementById('service');
+const estOut = document.getElementById('estOut');
+const rates = { paving:[6,11], resurface:[3,6], sealcoat:[1.5,3], striping:[0.8,2] };
+
+function updateEstimate() {
+  const sqft = +area.value;
+  areaOut.textContent = sqft.toLocaleString();
+  const [lo, hi] = rates[service.value];
+  const min = Math.round(sqft * lo / 100) * 100;
+  const max = Math.round(sqft * hi / 100) * 100;
+  estOut.textContent = '$' + min.toLocaleString() + ' – $' + max.toLocaleString();
+}
+if (area) {
+  area.addEventListener('input', updateEstimate);
+  service.addEventListener('change', updateEstimate);
+  updateEstimate();
+}
+
+/* ---------- FORM ---------- */
+function sendForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('sendBtn');
+  const original = btn.textContent;
+  btn.textContent = '✓ Request Sent';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.disabled = false;
+    e.target.reset();
+  }, 2800);
+}
+
+/* ---------- FAQ ---------- */
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+/* ---------- INIT ---------- */
+startCounters();
+</script>
+</body>
+</html>
